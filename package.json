@@ -1,0 +1,37 @@
+{
+  "name": "noggin-redesign",
+  "type": "module",
+  "version": "0.2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "git submodule update --init && npm ci && npm --prefix backend ci --omit=dev",
+    "dev": "node scripts/dev.js",
+    "dev:web": "astro dev --host",
+    "build": "astro build",
+    "preview": "node scripts/serve.js",
+    "test": "node --test --import ./tests/register.js \"tests/*.test.js\" \"tests/*.test.jsx\"",
+    "shots": "node scripts/shots.js",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.0.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^7.3.8",
+    "motion": "^12.23.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "vite": "^8.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

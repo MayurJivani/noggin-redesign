@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { ControllerApp } from "../components/control/ControllerApp"
+import "../styles/global.css"
+---
+
+<Layout title="NOGGIN’ — controller">
+  <ControllerApp client:only="react" />
+</Layout>
