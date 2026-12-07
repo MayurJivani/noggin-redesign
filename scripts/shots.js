@@ -101,7 +101,7 @@ async function open(name, url, viewport, opts = {}) {
   await page.goto(ORIGIN + url, { waitUntil: "networkidle" }).catch(() => {})
   return page
 }
-const shot = (page, file) => page.screenshot({ path: path.join(OUT, `${file}.png`) })
+const shot = (page, file) => page.screenshot({ path: path.join(OUT, `${file}.jpg`), type: "jpeg", quality: 82 })
 const PHONE = { width: 390, height: 844 }
 const phone = { mobile: true, dpr: 2 }
 

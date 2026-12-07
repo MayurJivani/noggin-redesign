@@ -36,7 +36,10 @@ export function ReactionLayer({ items }) {
   )
 }
 
-/** Someone got there first. Sits over everything for a beat, then clears. */
+/**
+ * Someone got there first. A lower-third for a beat, then clears: in the middle
+ * of the stage it sat on the clue the room was still reading.
+ */
 export function BuzzOverlay({ name, verdict }) {
   if (!name) return null
   const tone =
@@ -47,11 +50,11 @@ export function BuzzOverlay({ name, verdict }) {
         : "border-live text-live shadow-live/30"
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
-      <div className={`rounded-[2vmin] border-2 bg-void/85 px-[6vmin] py-[3vmin] shadow-2xl backdrop-blur-sm animate-slam ${tone} ${verdict === "wrong" ? "animate-shake" : ""}`}>
+    <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-center pb-[5vmin]">
+      <div className={`rounded-[2vmin] border-2 bg-void/90 px-[5vmin] py-[1.8vmin] text-center shadow-2xl backdrop-blur-sm animate-slam ${tone} ${verdict === "wrong" ? "animate-shake" : ""}`}>
         {/* `gleam` rather than `brass` — the verdict colour has to survive, and
             brass paints every glyph gold regardless of what it is told. */}
-        <div className="font-display leading-none gleam" style={{ fontSize: "max(30px, calc(var(--stage) * 7))" }}>
+        <div className="font-display leading-none gleam" style={{ fontSize: "max(28px, calc(var(--stage) * 5))" }}>
           {name}
         </div>
         {verdict && (
