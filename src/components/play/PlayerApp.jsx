@@ -760,12 +760,12 @@ export function Board({ state, me, connected, rtt, send, pressed, setPressed, on
         {/* Something to do for everyone not answering. Hidden from whoever
             holds the buzz: their thumb belongs on the answer, not on 🔥. */}
         {state.settings?.reactions !== false && phase !== "lobby" && !iHoldIt && (
-          <div className="flex justify-between gap-1" role="group" aria-label="React">
+          <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="React">
             {REACTIONS.map((emoji, index) => (
               <button
                 key={emoji}
                 type="button"
-                className="flex-1 rounded-lg border border-edge bg-black/25 py-1.5 text-[20px] leading-none active:scale-90 active:border-gold"
+                className="min-h-11 rounded-lg border border-edge bg-black/25 text-[22px] leading-none transition-transform duration-75 active:scale-90 active:border-gold"
                 aria-label={`React ${emoji}`}
                 onClick={() => {
                   send("react", { index })
